@@ -144,6 +144,14 @@
           "entry_missing": "Entity Inventory n'est plus configuré."
         }
       }
+    },
+    "moved_install_entity_brief": {
+      "title": "Entity Inventory devient Entity Brief",
+      "description": "Une autre intégration, sans rapport, a été publiée au Marketplace sous le même nom et le même domaine (entity_inventory) : les deux ne peuvent pas cohabiter. Entity Inventory continue de fonctionner, mais ne recevra plus de mises à jour. Sa suite s'appelle **Entity Brief**, au catalogue du Marketplace.\n\n1. Ouvrez le Marketplace, cherchez **Entity Brief**, installez-la puis redémarrez Home Assistant.\n2. *Paramètres → Appareils et services → Ajouter une intégration → Entity Brief* : le formulaire reprend les réglages d'Entity Inventory (dossier, filtres, téléphone admin). Seul le nom du fichier change : entity_brief.yaml.\n3. Mettez à jour ce qui citait l'ancien nom : les automatisations qui appellent entity_inventory.export ou entity_inventory.validate, les boutons sur vos tableaux de bord, le chemin donné à votre IA.\n4. Supprimez ensuite Entity Inventory : une nouvelle réparation vous le rappellera."
+    },
+    "moved_remove_entity_inventory": {
+      "title": "Entity Brief est en place : vous pouvez supprimer Entity Inventory",
+      "description": "Entity Brief est configurée. Vérifiez que plus rien n'appelle entity_inventory.export ou entity_inventory.validate (automatisations, scripts, tableaux de bord), puis supprimez Entity Inventory : *Paramètres → Appareils et services → Entity Inventory → Supprimer*, puis désinstallez-la depuis le Marketplace. L'ancien fichier entity_inventory.yaml peut être effacé.\n\nTant qu'Entity Inventory reste installée, ses boutons et son export nocturne continuent de tourner en double."
     }
   }
 }

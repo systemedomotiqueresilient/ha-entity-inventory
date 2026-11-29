@@ -5,6 +5,9 @@
 [![Validate](https://github.com/systemedomotiqueresilient/ha-entity-inventory/actions/workflows/validate.yml/badge.svg)](https://github.com/systemedomotiqueresilient/ha-entity-inventory/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/systemedomotiqueresilient/ha-entity-inventory)](https://github.com/systemedomotiqueresilient/ha-entity-inventory/releases)
 
+> [!IMPORTANT]
+> **Entity Inventory devient [Entity Brief](https://github.com/systemedomotiqueresilient/ha-entity-brief).** Une autre intégration, sans rapport, a été publiée au Marketplace sous le même domaine `entity_inventory`, et Home Assistant ne peut pas installer les deux. Entity Inventory continue de fonctionner mais ne recevra **plus de mises à jour** après la 0.10.2. Cherchez **Entity Brief** dans le Marketplace : elle reprend vos réglages à l'ajout. Une réparation, dans *Paramètres → Système → Réparations*, guide la migration.
+
 **Donnez à une IA le plan de votre maison, pas les clés.**
 
 Entity Inventory exporte la *structure* de votre Home Assistant — étages, pièces, appareils, entités et les valeurs qu'elles acceptent — dans un fichier YAML compact. Vous le joignez à une conversation avec l'IA de votre choix pour qu'elle rédige automatisations, scripts ou packages avec les **bons `entity_id`** et les **bons modes**, sans qu'elle ait le moindre accès à votre instance.

@@ -24,6 +24,7 @@ from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.typing import ConfigType
 import voluptuous as vol
 
+from . import migration
 from .admin_phone import CONF_ADMIN_NOTIFY_TARGET, normalize_target
 from .alerts import notification_id
 from .const import (
@@ -167,6 +168,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     @callback
     def _check_at_start(_hass: HomeAssistant) -> None:
+        migration.async_check(hass, entry)  # dernière version : vers Entity Brief
         async_check_watchman(hass, entry, resolve_output_path(hass, entry))
         entry.async_create_task(
             hass, async_check_destination(hass, entry), f"{DOMAIN} vérification du dossier"
@@ -174,6 +176,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Après le démarrage : Watchman peut être chargé après nous
     entry.async_on_unload(async_at_started(hass, _check_at_start))
+    migration.async_watch(hass, entry)
     return True
 
 
@@ -186,7 +189,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Suppression de l'intégration : retirer la réparation éventuelle."""
     ir.async_delete_issue(hass, DOMAIN, watchman_issue_id(entry))
-    for key in ("watchman", ALERT_EXPORT):
+    migration.async_remove(hass)
+    for key in ("watchman", ALERT_EXPORT, migration.ALERT_KEY):
         persistent_notification.async_dismiss(hass, notification_id(entry, key))
 
 

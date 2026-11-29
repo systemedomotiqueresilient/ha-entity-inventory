@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/). Les versions antérieures à la 0.9.0 sont résumées d'après l'historique git.
 
+## [0.10.2] - 2026-12-01 : dernière version
+
+### Ajouté
+- **Entity Inventory devient Entity Brief** (domaine `entity_brief`, au catalogue du Marketplace). Raison : une autre intégration, sans rapport, publiée au Marketplace sous le même domaine `entity_inventory` ; Home Assistant ne peut pas installer les deux.
+  - Réparation d'information, avec les étapes : chercher Entity Brief dans le Marketplace, l'ajouter (elle reprend les réglages), mettre à jour ce qui citait `entity_inventory.*`. Une fois Entity Brief configurée, une seconde réparation invite à supprimer Entity Inventory.
+  - Notification persistante et message au téléphone admin, une fois par étape.
+  - Bandeau en tête des README.
+- Rien d'autre ne change : cette version fonctionne comme la 0.10.0. La 0.10.1 (brique du Hub SDR) n'a jamais été publiée ; le Hub SDR est assuré par Entity Brief.
+
 ## [0.10.0] - 2026-11-27
 
 ### Ajouté

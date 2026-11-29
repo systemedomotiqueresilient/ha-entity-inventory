@@ -144,6 +144,14 @@
           "entry_missing": "Entity Inventory is no longer configured."
         }
       }
+    },
+    "moved_install_entity_brief": {
+      "title": "Entity Inventory becomes Entity Brief",
+      "description": "Another, unrelated integration was published in the Marketplace with the same name and the same domain (entity_inventory): the two cannot coexist. Entity Inventory keeps working but will receive no more updates. Its successor is called **Entity Brief**, in the Marketplace catalogue.\n\n1. Open the Marketplace, search for **Entity Brief**, install it, then restart Home Assistant.\n2. *Settings → Devices & services → Add integration → Entity Brief*: the form takes over Entity Inventory's settings (folder, filters, admin phone). Only the file name changes: entity_brief.yaml.\n3. Update what referred to the old name: automations calling entity_inventory.export or entity_inventory.validate, buttons on your dashboards, the path you give your AI.\n4. Then remove Entity Inventory: a new repair will remind you."
+    },
+    "moved_remove_entity_inventory": {
+      "title": "Entity Brief is set up: you can remove Entity Inventory",
+      "description": "Entity Brief is configured. Check that nothing calls entity_inventory.export or entity_inventory.validate any more (automations, scripts, dashboards), then remove Entity Inventory: *Settings → Devices & services → Entity Inventory → Delete*, then uninstall it from the Marketplace. The old entity_inventory.yaml file can be deleted.\n\nAs long as Entity Inventory stays installed, its buttons and nightly export keep running twice."
     }
   }
 }

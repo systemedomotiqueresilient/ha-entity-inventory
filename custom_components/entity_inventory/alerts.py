@@ -34,6 +34,24 @@ TEXTS: dict[str, dict[str, tuple[str, str, str]]] = {
             "Watchman scans the export {path}. A repair is waiting: Settings → System → Repairs.",
         ),
     },
+    "moved": {
+        "fr": (
+            "Entity Inventory devient Entity Brief",
+            "Entity Inventory ne recevra plus de mises à jour : sa suite s'appelle "
+            "**Entity Brief**, "
+            "désormais au catalogue du Marketplace. Elle reprend vos réglages à l'ajout. "
+            "[Voir les étapes](/config/repairs).",
+            "Entity Inventory devient Entity Brief. Les étapes sont dans "
+            "Paramètres → Système → Réparations.",
+        ),
+        "en": (
+            "Entity Inventory becomes Entity Brief",
+            "Entity Inventory will receive no more updates: its successor is called "
+            "**Entity Brief**, now in the Marketplace catalogue. It takes over your settings "
+            "when you add it. [See the steps](/config/repairs).",
+            "Entity Inventory becomes Entity Brief. The steps are in Settings → System → Repairs.",
+        ),
+    },
     "export": {
         "fr": (
             "Entity Inventory : export impossible",

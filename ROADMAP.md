@@ -1,6 +1,9 @@
 # Feuille de route
 
+> Entity Inventory est remplacée par [Entity Brief](https://github.com/systemedomotiqueresilient/ha-entity-brief) : la suite de la feuille de route est dans son dépôt.
+
 ## Fait
+- **0.10.2**, dernière version : avis de migration vers Entity Brief.
 - **0.10.0**, panneau latéral : générer (complet ou ciblé), télécharger, copier, packages cassés signalés.
 - **0.9.0**, convention « Téléphone admin » :
   - module commun `admin_phone.py` 1.1.0 ;
